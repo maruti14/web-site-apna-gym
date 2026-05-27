@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apna Gym - Your Fitness Destination</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff4d6d;
+            --primary-dark: #e63950;
+            --accent: #00d4aa;
+            --accent-orange: #ff9500;
+            --bg-dark: #0a0a0a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --text-muted: #666666;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo, .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 4%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            outline: none;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
+        }
+
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4);
+        }
+
+        .btn-orange {
+            background: var(--accent-orange);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 149, 0, 0.3);
+        }
+
+        .btn-orange:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 149, 0, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 8rem 4% 4rem;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(255, 77, 109, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(0, 212, 170, 0.08) 0%, transparent 50%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 5rem;
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 span {
+            color: var(--primary);
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 77, 109, 0.15);
+            border: 2px solid rgba(255, 77, 109, 0.2);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 40%, rgba(10, 10, 10, 0.8) 100%);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 4%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Pricing Cards */
+        .pricing-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.1);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 77, 109, 0.15);
+        }
+
+        .pricing-card.featured::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-bottom-left-radius: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, rgba(255, 77, 109, 0.2), rgba(255, 77, 109, 0.1));
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.2);
+        }
+
+        .pricing-card.featured .pricing-icon {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.2), rgba(0, 212, 170, 0.1));
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(0, 212, 170, 0.2);
+        }
+
+        .pricing-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pricing-price {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .pricing-price .currency {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .pricing-price .amount {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pricing-price .unit {
+            font-size: 1rem;
+            color: var(--text-muted);
+            -webkit-text-fill-color: var(--text-muted);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 0.7rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .pricing-features li i {
+            color: var(--accent);
+            font-size: 0.9rem;
+        }
+
+        .pricing-features li .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Equipment Section */
+        .equipment-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .equipment-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .equipment-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.1);
+        }
+
+        .equipment-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .equipment-info {
+            padding: 1.5rem;
+        }
+
+        .equipment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .equipment-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        .equipment-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-available {
+            background: rgba(0, 212, 170, 0.15);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .equipment-specs {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .spec-tag {
+            padding: 0.3rem 0.8rem;
+            background: var(--bg-card);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        .equipment-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+            margin: 1rem 0;
+        }
+
+        .equipment-price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        .equipment-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .equipment-actions .btn {
+            flex: 1;
+            justify-content: center;
+            font-size: 0.8rem;
+            padding: 0.6rem;
+        }
+
+        /* Snacks Section */
+        .snacks-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .snack-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .snack-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-orange);
+            box-shadow: 0 15px 30px rgba(255, 149, 0, 0.1);
+        }
+
+        .snack-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: linear-gradient(135deg, rgba(255, 149, 0, 0.2), rgba(255, 149, 0, 0.1));
+            border: 2px solid var(--accent-orange);
+            box-shadow: 0 0 15px rgba(255, 149, 0, 0.2);
+        }
+
+        .snack-name {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+        }
+
+        .snack-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-orange);
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .snack-btn {
+            margin-top: 1rem;
+            width: 100%;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            border: 2px solid var(--border);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .gallery-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .gallery-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        /* Booking Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-dark);
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            box-shadow: 0 0 60px rgba(255, 77, 109, 0.2);
+            animation: modalIn 0.3s ease-out;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--primary);
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.2);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-actions .btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 4rem 4% 2rem;
+            border-top: 2px solid var(--border);
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 77, 109, 0.02) 100%);
+        }
+
+        .footer-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 77, 109, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 109, 0); }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transform: translateX(150%);
+            transition: transform 0.5s ease-out;
+            z-index: 3000;
+            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.2);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(0, 212, 170, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        .toast-content h4 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.2rem;
+        }
+
+        .toast-content p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-badges, .hero-actions {
+                justify-content: center;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .snacks-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .snacks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .modal {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="scrollToSection('home')">
+                <i class="fas fa-dumbbell"></i>
+                APNA GYM
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#home" onclick="scrollToSection('home')">Home</a></li>
+                <li><a href="#pricing" onclick="scrollToSection('pricing')">Membership</a></li>
+                <li><a href="#equipment" onclick="scrollToSection('equipment')">Equipment</a></li>
+                <li><a href="#snacks" onclick="scrollToSection('snacks')">Cafe</a></li>
+                <li><a href="#gallery" onclick="scrollToSection('gallery')">Gallery</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="btn btn-primary pulse" onclick="openBookingModal()">
+                    <i class="fas fa-calendar-check"></i>
+                    JOIN NOW
+                </button>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" style="display: none; position: fixed; top: 70px; left: 0; right: 0; background: rgba(10, 10, 10, 0.98); z-index: 999; padding: 2rem; border-bottom: 2px solid var(--primary);">
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 1.5rem;">
+            <li><a href="#home" onclick="scrollToSection('home'); toggleMobileMenu();" style="color: var(--text-primary); text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px;">HOME</a></li>
+            <li><a href="#pricing" onclick="scrollToSection('pricing'); toggleMobileMenu();" style="color: var(--text-primary); text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px;">MEMBERSHIP</a></li>
+            <li><a href="#equipment" onclick="scrollToSection('equipment'); toggleMobileMenu();" style="color: var(--text-primary); text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px;">EQUIPMENT</a></li>
+            <li><a href="#snacks" onclick="scrollToSection('snacks'); toggleMobileMenu();" style="color: var(--text-primary); text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px;">CAFE</a></li>
+            <li><a href="#gallery" onclick="scrollToSection('gallery'); toggleMobileMenu();" style="color: var(--text-primary); text-decoration: none; font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 2px;">GALLERY</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>BUILD YOUR<br><span>BEST SELF</span></h1>
+                <p>Apna Gym is your ultimate fitness destination. State-of-the-art equipment, expert trainers, and a motivating atmosphere to help you achieve your fitness goals.</p>
+                
+                <div class="hero-badges">
+                    <div class="badge"><i class="fas fa-dumbbell"></i> 50+ Equipment</div>
+                    <div class="badge"><i class="fas fa-user-friends"></i> Expert Trainers</div>
+                    <div class="badge"><i class="fas fa-clock"></i> Open 24/7</div>
+                    <div class="badge"><i class="fas fa-wifi"></i> Free WiFi</div>
+                </div>
+
+                <div class="hero-actions">
+                    <button class="btn btn-primary pulse" onclick="openBookingModal()">
+                        <i class="fas fa-play"></i>
+                        START FREE TRIAL
+                    </button>
+                    <button class="btn btn-outline" onclick="scrollToSection('pricing')">
+                        <i class="fas fa-tag"></i>
+                        VIEW PLANS
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&h=500&fit=crop" alt="Apna Gym Interior" onerror="this.src='https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=800&h=500&fit=crop'">
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" onclick="scrollToSection('pricing')">
+            <span>Scroll to explore</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+        <div class="section-header fade-in">
+            <h2 class="section-title">CHOOSE YOUR <span>PLAN</span></h2>
+            <p class="section-subtitle">Flexible membership options for every fitness journey</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="pricing-card fade-in">
+                <div class="pricing-icon">
+                    <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="pricing-name">DAILY PASS</div>
+                <div class="pricing-desc">Pay per visit</div>
+                <div class="pricing-price">
+                    <span class="currency">₹</span><span class="amount">80</span><span class="unit">/day</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Full gym access</li>
+                    <li><i class="fas fa-check"></i> All equipment</li>
+                    <li><i class="fas fa-check"></i> Locker room</li>
+                    <li><i class="fas fa-check"></i> Shower facility</li>
+                    <li><i class="fas fa-check"></i> <span class="highlight">No commitment</span></li>
+                </ul>
+                <button class="btn btn-outline" style="width: 100%; justify-content: center;" onclick="openBookingModal('Daily Pass')">
+                    <i class="fas fa-calendar-plus"></i>
+                    GET PASS
+                </button>
+            </div>
+
+            <div class="pricing-card featured fade-in">
+                <div class="pricing-icon" style="border-color: var(--accent); box-shadow: 0 0 20px rgba(0, 212, 170, 0.2);">
+                    <i class="fas fa-crown" style="color: var(--accent);"></i>
+                </div>
+                <div class="pricing-name" style="color: var(--accent);">MONTHLY</div>
+                <div class="pricing-desc">Most popular choice</div>
+                <div class="pricing-price">
+                    <span class="currency" style="color: var(--accent);">₹</span><span class="amount" style="background: linear-gradient(135deg, var(--accent), #00b894); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">999</span><span class="unit">/month</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Unlimited gym access</li>
+                    <li><i class="fas fa-check"></i> Personal trainer (2 sessions)</li>
+                    <li><i class="fas fa-check"></i> Group classes included</li>
+                    <li><i class="fas fa-check"></i> Nutrition consultation</li>
+                    <li><i class="fas fa-check"></i> Free protein shake</li>
+                    <li><i class="fas fa-check"></i> <span class="highlight">Best value!</span></li>
+                </ul>
+                <button class="btn btn-accent" style="width: 100%; justify-content: center;" onclick="openBookingModal('Monthly Membership')">
+                    <i class="fas fa-calendar-plus"></i>
+                    JOIN NOW
+                </button>
+            </div>
+
+            <div class="pricing-card fade-in">
+                <div class="pricing-icon" style="border-color: var(--accent-orange); box-shadow: 0 0 20px rgba(255, 149, 0, 0.2);">
+                    <i class="fas fa-gem" style="color: var(--accent-orange);"></i>
+                </div>
+                <div class="pricing-name" style="color: var(--accent-orange);">ANNUAL</div>
+                <div class="pricing-desc">Commit to fitness</div>
+                <div class="pricing-price">
+                    <span class="currency" style="color: var(--accent-orange);">₹</span><span class="amount" style="background: linear-gradient(135deg, var(--accent-orange), #ff6b00); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">9,999</span><span class="unit">/year</span>
+                </div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Everything in Monthly</li>
+                    <li><i class="fas fa-check"></i> Unlimited PT sessions</li>
+                    <li><i class="fas fa-check"></i> Priority booking</li>
+                    <li><i class="fas fa-check"></i> Guest passes (12)</li>
+                    <li><i class="fas fa-check"></i> Merchandise kit</li>
+                    <li><i class="fas fa-check"></i> <span class="highlight">Save ₹2,000!</span></li>
+                </ul>
+                <button class="btn btn-orange" style="width: 100%; justify-content: center;" onclick="openBookingModal('Annual Membership')">
+                    <i class="fas fa-calendar-plus"></i>
+                    GET ANNUAL
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Section -->
+    <section class="section" id="equipment" style="background: linear-gradient(180deg, transparent 0%, rgba(255, 77, 109, 0.02) 50%, transparent 100%);">
+        <div class="section-header fade-in">
+            <h2 class="section-title">OUR <span>EQUIPMENT</span></h2>
+            <p class="section-subtitle">World-class machines for every workout</p>
+        </div>
+
+        <div class="equipment-grid">
+            <div class="equipment-card fade-in" onclick="openBookingModal('Cardio Zone')">
+                <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&h=400&fit=crop" alt="Treadmills" class="equipment-image" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop'">
+                <div class="equipment-info">
+                    <div class="equipment-header">
+                        <div class="equipment-name">CARDIO ZONE</div>
+                        <div class="equipment-status status-available">AVAILABLE</div>
+                    </div>
+                    <div class="equipment-specs">
+                        <span class="spec-tag"><i class="fas fa-running"></i> 10 Treadmills</span>
+                        <span class="spec-tag"><i class="fas fa-bicycle"></i> 5 Bikes</span>
+                        <span class="spec-tag"><i class="fas fa-water"></i> 3 Rowers</span>
+                    </div>
+                    <div class="equipment-price">₹80 <span>/ session</span></div>
+                    <div class="equipment-actions">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openBookingModal('Cardio Zone')">
+                            <i class="fas fa-calendar-check"></i> Book
+                        </button>
+                        <button class="btn btn-outline" onclick="event.stopPropagation(); showToast('Cardio Zone', '10 treadmills, 5 bikes, 3 rowers, 2 ellipticals')">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equipment-card fade-in" onclick="openBookingModal('Strength Zone')">
+                <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&h=400&fit=crop" alt="Dumbbells" class="equipment-image" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop'">
+                <div class="equipment-info">
+                    <div class="equipment-header">
+                        <div class="equipment-name">STRENGTH ZONE</div>
+                        <div class="equipment-status status-available">AVAILABLE</div>
+                    </div>
+                    <div class="equipment-specs">
+                        <span class="spec-tag"><i class="fas fa-dumbbell"></i> Dumbbells 5-50kg</span>
+                        <span class="spec-tag"><i class="fas fa-weight-hanging"></i> Barbells</span>
+                        <span class="spec-tag"><i class="fas fa-cubes"></i> Smith Machine</span>
+                    </div>
+                    <div class="equipment-price">₹80 <span>/ session</span></div>
+                    <div class="equipment-actions">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openBookingModal('Strength Zone')">
+                            <i class="fas fa-calendar-check"></i> Book
+                        </button>
+                        <button class="btn btn-outline" onclick="event.stopPropagation(); showToast('Strength Zone', 'Full dumbbell rack, barbells, squat racks, smith machine, cable machines')">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equipment-card fade-in" onclick="openBookingModal('Functional Zone')">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&h=400&fit=crop" alt="Functional Training" class="equipment-image" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop'">
+                <div class="equipment-info">
+                    <div class="equipment-header">
+                        <div class="equipment-name">FUNCTIONAL ZONE</div>
+                        <div class="equipment-status status-available">AVAILABLE</div>
+                    </div>
+                    <div class="equipment-specs">
+                        <span class="spec-tag"><i class="fas fa-box"></i> Plyo Boxes</span>
+                        <span class="spec-tag"><i class="fas fa-ring"></i> TRX</span>
+                        <span class="spec-tag"><i class="fas fa-balance-scale"></i> Battle Ropes</span>
+                    </div>
+                    <div class="equipment-price">₹80 <span>/ session</span></div>
+                    <div class="equipment-actions">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openBookingModal('Functional Zone')">
+                            <i class="fas fa-calendar-check"></i> Book
+                        </button>
+                        <button class="btn btn-outline" onclick="event.stopPropagation(); showToast('Functional Zone', 'Kettlebells, medicine balls, battle ropes, TRX, plyo boxes, resistance bands')">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equipment-card fade-in" onclick="openBookingModal('Personal Training')">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=400&fit=crop" alt="Personal Training" class="equipment-image" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop'">
+                <div class="equipment-info">
+                    <div class="equipment-header">
+                        <div class="equipment-name" style="color: var(--accent);">PERSONAL TRAINING</div>
+                        <div class="equipment-status status-available">AVAILABLE</div>
+                    </div>
+                    <div class="equipment-specs">
+                        <span class="spec-tag"><i class="fas fa-user"></i> 1-on-1</span>
+                        <span class="spec-tag"><i class="fas fa-clipboard-list"></i> Custom Plan</span>
+                        <span class="spec-tag"><i class="fas fa-apple-alt"></i> Diet Guide</span>
+                    </div>
+                    <div class="equipment-price" style="color: var(--accent);">₹200 <span>/ session</span></div>
+                    <div class="equipment-actions">
+                        <button class="btn btn-accent" onclick="event.stopPropagation(); openBookingModal('Personal Training')">
+                            <i class="fas fa-calendar-check"></i> Book PT
+                        </button>
+                        <button class="btn btn-outline" onclick="event.stopPropagation(); showToast('Personal Training', 'Certified trainers, custom workout plans, diet consultation, progress tracking')">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equipment-card fade-in" onclick="openBookingModal('Yoga Studio')">
+                <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=400&fit=crop" alt="Yoga Studio" class="equipment-image" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop'">
+                <div class="equipment-info">
+                    <div class="equipment-header">
+                        <div class="equipment-name" style="color: var(--accent-orange);">YOGA STUDIO</div>
+                        <div class="equipment-status status-available">AVAILABLE</div>
+                    </div>
+                    <div class="equipment-specs">
+                        <span class="spec-tag"><i class="fas fa-spa"></i> Mats Provided</span>
+                        <span class="spec-tag"><i class="fas fa-music"></i> Calm Music</span>
+                        <span class="spec-tag"><i class="fas fa-sun"></i> Natural Light</span>
+                    </div>
+                    <div class="equipment-price" style="color: var(--accent-orange);">₹80 <span>/ session</span></div>
+                    <div class="equipment-actions">
+                        <button class="btn btn-orange" onclick="event.stopPropagation(); openBookingModal('Yoga Studio')">
+                            <i class="fas fa-calendar-check"></i> Book Yoga
+                        </button>
+                        <button class="btn btn-outline" onclick="event.stopPropagation(); showToast('Yoga Studio', 'Daily yoga classes, meditation sessions, stretching routines, mindfulness')">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="equipment-card fade-in" onclick="openBookingModal('CrossFit Zone')">
+                <img src="https://images.unsplash.com/photo-1517963879433-6ad2b056d712?w=600&h=400&fit=crop" alt="CrossFit" class="equipment-image" onerror="this.src='https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=400&fit=crop'">
+                <div class="equipment-info">
+                    <div class="equipment-header">
+                        <div class="equipment-name" style="color: var(--primary);">CROSSFIT ZONE</div>
+                        <div class="equipment-status status-available">AVAILABLE</div>
+                    </div>
+                    <div class="equipment-specs">
+                        <span class="spec-tag"><i class="fas fa-fire"></i> High Intensity</span>
+                        <span class="spec-tag"><i class="fas fa-users"></i> Group Classes</span>
+                        <span class="spec-tag"><i class="fas fa-stopwatch"></i> Timed Workouts</span>
+                    </div>
+                    <div class="equipment-price" style="color: var(--primary);">₹80 <span>/ session</span></div>
+                    <div class="equipment-actions">
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openBookingModal('CrossFit Zone')">
+                            <i class="fas fa-calendar-check"></i> Book WOD
+                        </button>
+                        <button class="btn btn-outline" onclick="event.stopPropagation(); showToast('CrossFit Zone', 'Daily WODs, Olympic lifting, gymnastics, conditioning, team workouts')">
+                            <i class="fas fa-info-circle"></i> Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Snacks/Cafe Section -->
+    <section class="section" id="snacks">
+        <div class="section-header fade-in">
+            <h2 class="section-title">GYM <span style="color: var(--accent-orange);">CAFE</span></h2>
+            <p class="section-subtitle">Fuel up before or after your workout</p>
+        </div>
+
+        <div class="snacks-grid">
+            <div class="snack-card fade-in" onclick="addToCart('Protein Shake', 80)">
+                <div class="snack-icon">
+                    <i class="fas fa-glass-whiskey"></i>
+                </div>
+                <div class="snack-name">PROTEIN SHAKE</div>
+                <div class="snack-price">₹80</div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Whey / Plant-based</p>
+                <button class="btn btn-outline snack-btn" onclick="event.stopPropagation(); addToCart('Protein Shake', 80)">
+                    <i class="fas fa-plus"></i> ADD TO CART
+                </button>
+            </div>
+
+            <div class="snack-card fade-in" onclick="addToCart('Energy Bar', 50)">
+                <div class="snack-icon" style="border-color: var(--primary); box-shadow: 0 0 15px rgba(255, 77, 109, 0.2);">
+                    <i class="fas fa-cookie" style="color: var(--primary);"></i>
+                </div>
+                <div class="snack-name">ENERGY BAR</div>
+                <div class="snack-price" style="color: var(--primary);">₹50</div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Nuts / Chocolate</p>
+                <button class="btn btn-outline snack-btn" style="border-color: var(--primary); color: var(--primary);" onclick="event.stopPropagation(); addToCart('Energy Bar', 50)">
+                    <i class="fas fa-plus"></i> ADD TO CART
+                </button>
+            </div>
+
+            <div class="snack-card fade-in" onclick="addToCart('Pre-Workout', 120)">
+                <div class="snack-icon" style="border-color: var(--accent); box-shadow: 0 0 15px rgba(0, 212, 170, 0.2);">
+                    <i class="fas fa-bolt" style="color: var(--accent);"></i>
+                </div>
+                <div class="snack-name">PRE-WORKOUT</div>
+                <div class="snack-price" style="color: var(--accent);">₹120</div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Caffeine / Creatine</p>
+                <button class="btn btn-outline snack-btn" style="border-color: var(--accent); color: var(--accent);" onclick="event.stopPropagation(); addToCart('Pre-Workout', 120)">
+                    <i class="fas fa-plus"></i> ADD TO CART
+                </button>
+            </div>
+
+            <div class="snack-card fade-in" onclick="addToCart('BCAA Drink', 70)">
+                <div class="snack-icon" style="border-color: var(--accent-orange); box-shadow: 0 0 15px rgba(255, 149, 0, 0.2);">
+                    <i class="fas fa-tint" style="color: var(--accent-orange);"></i>
+                </div>
+                <div class="snack-name">BCAA DRINK</div>
+                <div class="snack-price" style="color: var(--accent-orange);">₹70</div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Recovery / Hydration</p>
+                <button class="btn btn-outline snack-btn" style="border-color: var(--accent-orange); color: var(--accent-orange);" onclick="event.stopPropagation(); addToCart('BCAA Drink', 70)">
+                    <i class="fas fa-plus"></i> ADD TO CART
+                </button>
+            </div>
+
+            <div class="snack-card fade-in" onclick="addToCart('Chicken Salad', 150)">
+                <div class="snack-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <div class="snack-name">CHICKEN SALAD</div>
+                <div class="snack-price">₹150</div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Grilled / Fresh</p>
+                <button class="btn btn-outline snack-btn" onclick="event.stopPropagation(); addToCart('Chicken Salad', 150)">
+                    <i class="fas fa-plus"></i> ADD TO CART
+                </button>
+            </div>
+
+            <div class="snack-card fade-in" onclick="addToCart('Fruit Bowl', 80)">
+                <div class="snack-icon" style="border-color: var(--primary); box-shadow: 0 0 15px rgba(255, 77, 109, 0.2);">
+                    <i class="fas fa-apple-alt" style="color: var(--primary);"></i>
+                </div>
+                <div class="snack-name">FRUIT BOWL</div>
+                <div class="snack-price" style="color: var(--primary);">₹80</div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Seasonal / Fresh</p>
+                <button class="btn btn-outline snack-btn" style="border-color: var(--primary); color: var(--primary);" onclick="event.stopPropagation(); addToCart('Fruit Bowl', 80)">
+                    <i class="fas fa-plus"></i> ADD TO CART
+                </button>
+            </div>
+
+            <div class="snack-card fade-in" onclick="addToCart('Peanut Butter Toast', 60)">
+                <div class="snack-icon" style="border-color: var(--accent); box-shadow: 0 0 15px rgba(0, 212, 170, 0.2);">
+                    <i class="fas fa-bread-slice" style="color: var(--accent);"></i>
+                </div>
+                <div class="snack-name">PB TOAST</div>
+                <div class="snack-price" style="color: var(--accent);">₹60</div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Whole wheat / Banana</p>
+                <button class="btn btn-outline snack-btn" style="border-color: var(--accent); color: var(--accent);" onclick="event.stopPropagation(); addToCart('Peanut Butter Toast', 60)">
+                    <i class="fas fa-plus"></i> ADD TO CART
+                </button>
+            </div>
+
+            <div class="snack-card fade-in" onclick="addToCart('Black Coffee', 40)">
+                <div class="snack-icon" style="border-color: var(--accent-orange); box-shadow: 0 0 15px rgba(255, 149, 0, 0.2);">
+                    <i class="fas fa-coffee" style="color: var(--accent-orange);"></i>
+                </div>
+                <div class="snack-name">BLACK COFFEE</div>
+                <div class="snack-price" style="color: var(--accent-orange);">₹40</div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 0.5rem;">Espresso / Americano</p>
+                <button class="btn btn-outline snack-btn" style="border-color: var(--accent-orange); color: var(--accent-orange);" onclick="event.stopPropagation(); addToCart('Black Coffee
+                
